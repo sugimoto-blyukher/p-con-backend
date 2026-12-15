@@ -1,0 +1,193 @@
+{
+  "name": "P2HACKS 2026 Development",
+
+  // コンテナビルド
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+
+  // ユーザー設定
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "init": true,
+
+  // ワークスペース
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/p2hacks,type=bind",
+  "workspaceFolder": "/workspaces/p2hacks",
+
+  // ポートフォワーディング
+  "forwardPorts": [
+    8000
+  ],
+
+  "portsAttributes": {
+    "8000": {
+      "label": "FastAPI",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // LinuxホストのUSBカメラを使用する場合に有効化
+  // "runArgs": [
+  //   "--device=/dev/video0"
+  // ],
+
+  // 初回セットアップ
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Python開発
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.vscode-python-envs",
+        "charliermarsh.ruff",
+        "njpwerner.autodocstring",
+
+        // 画像認識・データ分析
+        "ms-toolsai.jupyter",
+        "ms-toolsai.datawrangler",
+        "ms-vscode.hexeditor",
+
+        // API開発
+        "humao.rest-client",
+
+        // Git・GitHub
+        "eamodio.gitlens",
+        "github.vscode-pull-request-github",
+        "github.vscode-github-actions",
+
+        // コンテナ・インフラ
+        "ms-azuretools.vscode-containers",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "mikestead.dotenv",
+        "editorconfig.editorconfig",
+
+        // コード品質・可読性
+        "usernamehw.errorlens",
+        "oderwat.indent-rainbow",
+        "aaron-bond.better-comments",
+        "gruntfuggly.todo-tree",
+        "streetsidesoftware.code-spell-checker",
+
+        // ドキュメント
+        "yzhang.markdown-all-in-one",
+        "davidanson.vscode-markdownlint",
+        "bierner.markdown-mermaid",
+
+        // UI
+        "vscode-icons-team.vscode-icons"
+      ],
+
+      "settings": {
+        // Python実行環境
+        "python.defaultInterpreterPath": "/home/vscode/.venvs/backend/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+        "python.analysis.autoImportCompletions": true,
+        "python.analysis.extraPaths": [
+          "${workspaceFolder}/backend"
+        ],
+
+        // pytest
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.cwd": "${workspaceFolder}/backend",
+        "python.testing.pytestArgs": [
+          "tests"
+        ],
+
+        // Pythonフォーマット
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 4,
+          "editor.insertSpaces": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+
+        // Ruff
+        "ruff.enable": true,
+
+        // エディター
+        "editor.minimap.enabled": false,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.guides.bracketPairs": true,
+        "editor.inlineSuggest.enabled": true,
+        "editor.renderWhitespace": "boundary",
+        "editor.rulers": [
+          88
+        ],
+
+        // ファイル設定
+        "files.encoding": "utf8",
+        "files.eol": "\n",
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+
+        // ファイル検索の除外
+        "search.exclude": {
+          "**/.venv": true,
+          "**/__pycache__": true,
+          "**/.pytest_cache": true,
+          "**/.ruff_cache": true,
+          "**/.mypy_cache": true,
+          "**/node_modules": true,
+          "**/.pio": true,
+          "**/build": true
+        },
+
+        // ターミナル
+        "terminal.integrated.cwd": "${workspaceFolder}/backend",
+        "terminal.integrated.defaultProfile.linux": "bash",
+
+        // Docstring
+        "autoDocstring.docstringFormat": "google",
+
+        // スペルチェック
+        "cSpell.language": "en",
+        "cSpell.diagnosticLevel": "Hint",
+        "cSpell.words": [
+          "opencv",
+          "mediapipe",
+          "fastapi",
+          "uvicorn",
+          "pydantic",
+          "pytest",
+          "httpx",
+          "landmarker",
+          "blendshape",
+          "blendshapes",
+          "p2hacks"
+        ],
+
+        // Error Lens
+        "errorLens.enabled": true,
+
+        // TODO Tree
+        "todo-tree.general.tags": [
+          "TODO",
+          "FIXME",
+          "BUG",
+          "HACK",
+          "NOTE"
+        ],
+
+        // Git
+        "git.autofetch": true,
+
+        // UI
+        "workbench.iconTheme": "vscode-icons",
+
+        // Jupyter
+        "jupyter.askForKernelRestart": false
+      }
+    }
+  }
+}

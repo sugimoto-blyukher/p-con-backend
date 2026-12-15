@@ -1,0 +1,92 @@
+[server]
+host = "0.0.0.0"
+port = 8000
+
+[logging]
+level = "INFO"
+
+[coordination]
+enabled = false
+
+[audio]
+enabled = true
+sample_rate = 16000
+channels = 1
+
+[audio.microphone]
+frame_queue_size = 128
+
+[audio.asr]
+model = "small"
+device = "cpu"
+compute_type = "int8"
+cpu_threads = 6
+language = "ja"
+beam_size = 5
+temperature = 0.0
+condition_on_previous_text = false
+vad_filter = false
+queue_size = 8
+
+[audio.vad]
+backend = "silero"
+threshold = 0.50
+pre_roll_ms = 300
+min_speech_ms = 150
+hangover_ms = 150
+min_utterance_ms = 400
+max_utterance_s = 30.0
+tail_keep_ms = 150
+
+[audio.diarization]
+enabled = true
+num_speakers = 2
+similarity_threshold = 0.45
+label_order = "f0-asc"
+cpu_threads = 2
+
+[audio.turn_taking]
+enabled = true
+threshold = 0.60
+exclude_fillers = true
+exclude_backchannels = true
+split_mode = "C"
+
+[audio.turn_taking.weights]
+noun_end = 0.60
+verb_end = 0.70
+adjective_end = 0.70
+auxiliary_end = 0.70
+polite_end = 0.80
+final_particle = 0.20
+question = 0.30
+continuation = -0.40
+backchannel = -0.50
+filler = -0.60
+
+[audio.events]
+queue_size = 64
+
+[audio.debug]
+log_events = true
+log_transcription = false
+
+[dispatcher]
+subscriber_queue_size = 64
+overflow_policy = "drop_oldest"
+
+[dispatcher.audio_bridge]
+poll_interval_ms = 10
+max_batch_size = 32
+
+[fusion]
+enabled = true
+
+[decision]
+enabled = true
+turn_score_threshold = 0.7
+cooldown_ms = 3000
+
+[control]
+enabled = false
+target_hat_id = "hat-01"

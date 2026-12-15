@@ -1,0 +1,83 @@
+{
+  "measurement": "speech_end_to_success_log_ms",
+  "window_s": 120.0,
+  "audio_events": 22,
+  "matched_commands": 6,
+  "audio_events_with_matched_send": 6,
+  "audio_events_without_matched_send": 16,
+  "rejected_events": 16,
+  "generated_commands_for_observed_events": 6,
+  "generated_without_matched_send": 0,
+  "explicit_failed_or_discarded_commands": 0,
+  "unmatched_send_logs_in_window": 0,
+  "matched_event_send_logs_with_invalid_time": 0,
+  "metrics_ms": {
+    "total_ms": {
+      "n": 6,
+      "mean": 1421.0099216673673,
+      "min": 1364.762918001361,
+      "max": 1518.8398259997484,
+      "median": 1403.87602949977,
+      "p95": 1518.8398259997484,
+      "stddev": 49.70022483226832
+    },
+    "audio_ms": {
+      "n": 6,
+      "mean": 1400.4395898336952,
+      "min": 1344.2538410017733,
+      "max": 1488.3270809987152,
+      "median": 1387.4211779993857,
+      "p95": 1488.3270809987152,
+      "stddev": 44.96846390640815
+    },
+    "endpoint_ms": {
+      "n": 6,
+      "mean": 197.7720273337885,
+      "min": 192.2672220007371,
+      "max": 203.66693700270844,
+      "median": 197.69379750050575,
+      "p95": 203.66693700270844,
+      "stddev": 5.2966806252509775
+    },
+    "asr_queue_ms": {
+      "n": 6,
+      "mean": 0.5034403335836638,
+      "min": 0.4139499997108942,
+      "max": 0.5892520002817037,
+      "median": 0.5151160003151745,
+      "p95": 0.5892520002817037,
+      "stddev": 0.061298053026098705
+    },
+    "asr_ms": {
+      "n": 6,
+      "mean": 1137.3459533330486,
+      "min": 1102.9040140001598,
+      "max": 1189.5837989995925,
+      "median": 1129.3732189988077,
+      "p95": 1189.5837989995925,
+      "stddev": 28.491699674138783
+    },
+    "after_audio_ms": {
+      "n": 6,
+      "mean": 20.570331833672146,
+      "min": 13.666572000147426,
+      "max": 30.51274500103318,
+      "median": 19.876104000104533,
+      "p95": 30.51274500103318,
+      "stddev": 6.011688431106793
+    },
+    "after_publish_ms": {
+      "n": 6,
+      "mean": 15.382113000062722,
+      "min": 13.474367999151582,
+      "max": 20.66580199971213,
+      "median": 14.1394334996221,
+      "p95": 20.66580199971213,
+      "stddev": 2.5468876782499064
+    }
+  },
+  "malformed_audio_messages": 0,
+  "disconnect": null,
+  "requested_duration_s": 120.0,
+  "grace_s": 5
+}
